@@ -93,16 +93,16 @@
   nixpkgs.config.allowUnfree = true;
   environment.systemPackages = with pkgs; [
     adoptopenjdk-icedtea-web
-    appimage-run
     audacity
     calibre
     cutecom
     docker-compose
+    eden
     fastfetch
+    gearlever
     gemini-cli
     gimp-with-plugins
     git
-    gnome-screenshot        # FIXED: was gnome.gnome-screenshot
     gparted
     htop
     handbrake
@@ -115,7 +115,6 @@
     nmap
     qemu
     tailscale
-    telegram-desktop
     tldr
     tmux
     tor-browser
@@ -168,6 +167,12 @@
     roboto-mono
   ];
 
+  # appimage-run
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
+  };
+  
   # xone - Xbox contoller driver
   hardware.xone.enable = true;
 
