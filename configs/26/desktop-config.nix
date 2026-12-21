@@ -188,6 +188,14 @@ fonts.packages = with pkgs; [
   systemd.services.gnome-remote-desktop = {
     wantedBy = [ "graphical.target" ];
   };
+  security.polkit.extraConfig = ''
+  polkit.addRule(function(action, subject) {
+    if (action.id == "org.gnome.displaymanager.displayfactory.manage-user-displays" &&
+        subject.user == "gnome-remote-desktop") {
+      return polkit.Result.YES;
+    }
+  });
+'';
 
   # Prevent the machine from sleeping when idle — critical for remote access
   systemd.targets.sleep.enable = false;
