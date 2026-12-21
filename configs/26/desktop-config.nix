@@ -179,6 +179,8 @@ fonts.packages = with pkgs; [
 
   # SSH
   services.openssh.enable = true;
+
+  # Firewall open ports
   networking.firewall.allowedTCPPorts = [ 22 3389 ];
 
   # RDP - GNOME Remote Desktop
