@@ -97,12 +97,11 @@
     calibre
     cutecom
     docker-compose
-    eden
     fastfetch
-    gearlever
     gemini-cli
     gimp-with-plugins
     git
+    gnome-screenshot        # FIXED: was gnome.gnome-screenshot
     gparted
     htop
     handbrake
@@ -110,11 +109,11 @@
     ipmitool
     libreoffice
     llama-cpp
-    lmstudio
     localsend
     nmap
     qemu
     tailscale
+    telegram-desktop
     tldr
     tmux
     tor-browser
@@ -157,8 +156,7 @@
     signal-desktop
     telegram-desktop
   ];
-
-  fonts.packages = with pkgs; [
+fonts.packages = with pkgs; [
     comic-mono
     noto-fonts
     noto-fonts-cjk-sans
@@ -167,12 +165,6 @@
     roboto-mono
   ];
 
-  # appimage-run
-  programs.appimage = {
-    enable = true;
-    binfmt = true;
-  };
-  
   # xone - Xbox contoller driver
   hardware.xone.enable = true;
 
@@ -187,13 +179,29 @@
 
   # SSH
   services.openssh.enable = true;
-  networking.firewall.allowedTCPPorts = [ 22 ];
+  networking.firewall.allowedTCPPorts = [ 22 3389 ];
+
+  # RDP - GNOME Remote Desktop
+  services.gnome.gnome-remote-desktop.enable = true;
+  systemd.services.gnome-remote-desktop = {
+    wantedBy = [ "graphical.target" ];
+  };
+
+  # Prevent the machine from sleeping when idle — critical for remote access
+  systemd.targets.sleep.enable = false;
+  systemd.targets.suspend.enable = false;
+  systemd.targets.hibernate.enable = false;
+  systemd.targets.hybrid-sleep.enable = false;
 
   # Tailscale
   services.tailscale.enable = true;
 
   # System Version
   system.stateVersion = "26.05"; # Keep as-is when upgrading
+
+  # System updates/upgrades
+  system.autoUpgrade.enable = true;
+  system.autoUpgrade.allowReboot = false;
 
   # Steam
   programs.steam = {
